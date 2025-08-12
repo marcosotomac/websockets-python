@@ -7,35 +7,31 @@ html = """
 <html>
     <head>
         <title>Chat</title>
-    <head>
+    </head>
     <body>
-        <h1> WebSocket Chat</h1>
-        <form id="form">
-            <input type="text" id="message" autocomplete="off" />
+        <h1>WebSocket Chat</h1>
+        <form action="" onsubmit="sendMessage(event)">
+            <input type="text" id="messageText" autocomplete="off"/>
             <button>Send</button>
         </form>
-        <ul id="messages">
+        <ul id='messages'>
         </ul>
         <script>
-            const ws = new WebSocket("ws://localhost:8000/ws");
-            const form = document.getElementById("form");
-            const input = document.getElementById("message");
-            const messages = document.getElementById("messages");
-
+            var ws = new WebSocket("ws://localhost:8000/ws");
             ws.onmessage = function(event) {
-                const li = document.createElement("li");
-                li.textContent = event.data;
-                messages.appendChild(li);
+                var messages = document.getElementById('messages')
+                var message = document.createElement('li')
+                var content = document.createTextNode(event.data)
+                message.appendChild(content)
+                messages.appendChild(message)
             };
-
-            form.onsubmit = function(event) {
-                event.preventDefault();
-                ws.send(input.value);
-                input.value = "";
-            };
+            function sendMessage(event) {
+                var input = document.getElementById("messageText")
+                ws.send(input.value)
+                input.value = ''
+                event.preventDefault()
+            }
         </script>
     </body>
 </html>
-
 """
-
