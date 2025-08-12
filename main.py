@@ -1,4 +1,5 @@
 from fastapi import FastAPI, WebSocket
+from fastapi.responses import HTMLResponse
 
 app = FastAPI()
 
@@ -35,3 +36,17 @@ html = """
     </body>
 </html>
 """
+
+#create websocket client
+@app.get("/")
+async def get():
+    return HTMLResponse(html)
+
+#create websocket
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    #Await for messages and send messages
+    await websocket.accept()
+    while True:
+        data = await websocket.receive_text()
+        await websocket.send_text(f"Message text was: {data}")
